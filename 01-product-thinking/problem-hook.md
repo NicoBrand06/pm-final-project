@@ -6,9 +6,9 @@
 
 ## 1. Chosen scenario
 
-**Path:** _StreamLine Spotlight (B2C) · RouteLogic Velocity (B2B) · my own initiative_
+**Path:** RouteLogic Velocity (B2B) 
 
-_One line on why you picked it._
+_I picked it because I am developing a B2C product right now on my own time, and I think it would be useful to learn about B2B products as well._
 
 ## 2. The strategic crisis
 
