@@ -20,19 +20,19 @@ _The big-picture business risk. If the company does nothing for 12 months, what 
 
 _The specific point where the product fails the user, forcing a manual workaround (Google, spreadsheets, group texts, a competitor)._
 
-> The frontline coordinators are forced to manually coordinate by making phone calls, texts, emails, etc. and tracking it all in spreadsheets whenever a delivery needs to change after it's been planned, because completing simple tasks using the RouteLogic's suite is overcomplicated and takes too long
+> A dispatcher reroutes a driver around a live exception, but the change takes 10 to 15 minutes to reach the driver's app, with no push notification, so the driver has already gone the wrong way. Dispatchers fall back to phone calls and WhatsApp, and the team now treats WhatsApp as "the real system" (UXR-02, BUG-2044).
 
 ## 4. Problem hook
 
 _One urgent sentence fusing the business risk and the user pain, your pitch for why this is the most important thing to work on right now._
 
-> We must stop enterprise accounts leaving for leaner rivals by addressing the coordinator's daily workaround, juggling calls, texts and spreadsheets because simple tasks take too long in RouteLogic
+> We must stop enterprise accounts leaving for leaner rivals, because when a dispatcher reroutes a driver during a live exception, the change takes up to 15 minutes to arrive, so the team runs the day on calls and WhatsApp instead of RouteLogic.
 
 ## 5. Value proposition
 
 _Who it's for, the new value, and why it's urgent to launch now._
 
-> For Businesses who use RouteLogic suite, we will Fundamental features  because An overly complex system makes our suite confusing and hard to use.
+> For dispatchers who handle live exceptions, we will let them reroute or reassign a delivery from one screen and get it to the driver in seconds, so they can resolve the exception before the driver goes the wrong way. This keeps deliveries on time, keeps RouteLogic's reporting accurate, and protects the return fleet buyers expect from RouteLogic.
 
 ## 6. Cold-read self-review
 
