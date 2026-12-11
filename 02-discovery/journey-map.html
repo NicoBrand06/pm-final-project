@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dispatcher future-state journey</title>
+<meta name="claude:search" content="A one-page future-state journey map for a dispatcher rerouting a delivery during a live exception in RouteLogic Velocity. Four stages run along a route line like stops on a delivery map, each with the user action, internal state and pain point addressed. It ends with three advantages over the manual calls-and-WhatsApp workaround. A product management course deliverable, similar to a customer journey map or service blueprint.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: plain, operational, a dispatcher's board at shift start.
+   IDEA: a delivery route sheet: the journey runs as four stops on one road.
+   PICTURE: a wide route line with four numbered stop pins and a truck at the end, today vs future timing beside it.
+   COLOUR and TYPE: asphalt and white, signal orange on the route only; Overpass (road-sign lettering).
+   LAYOUT: title band, route figure across the full width, four stop columns, then advantages band. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#16181b);--ink:light-dark(#1d2024,#eceef0);--soft:light-dark(#5b6168,#a3a9b0);--road:light-dark(#2a2e33,#3a3f46);--line:light-dark(#e3e5e8,#2c3036);--card:light-dark(#f4f5f6,#1e2125);--sig:#ff6a13;--ok:light-dark(#0b7a43,#4cc38a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Overpass,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(32px,4.4vw,50px);line-height:1.05;font-weight:800;margin:0 0 14px;text-wrap:balance;max-width:20ch}
+h2{font-size:26px;line-height:1.15;margin:0 0 18px;font-weight:800}
+h3{font-size:20px;line-height:1.2;margin:0 0 10px;font-weight:800}
+p{margin:0 0 12px;max-width:68ch}
+.lede{color:var(--soft);font-size:17px}
+.top{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:32px;align-items:end}
+.cmp{display:grid;gap:10px}
+.cmp div{display:flex;justify-content:space-between;gap:12px;padding:12px 16px;border-radius:6px;background:var(--card)}
+.cmp b{white-space:nowrap}.cmp .now b{color:var(--soft)}.cmp .fut{background:var(--road);color:#fff}.cmp .fut b{color:var(--sig)}
+.route{position:relative;margin-top:36px}
+.road{position:relative;height:96px;background:var(--road);border-radius:48px;margin:0 4px}
+.road::after{content:"";position:absolute;left:48px;right:96px;top:46px;height:4px;background:repeating-linear-gradient(90deg,#fff 0 26px,transparent 26px 48px);opacity:.55}
+.pins{position:absolute;inset:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:0 96px 0 24px}
+.pin{display:flex;align-items:center;justify-content:flex-start}
+.pin span{width:56px;height:56px;border-radius:50%;background:var(--sig);color:#1d2024;font-weight:800;font-size:24px;display:grid;place-items:center;box-shadow:0 0 0 6px var(--road),0 0 0 9px rgba(255,106,19,.35);position:relative;z-index:1}
+.truck{position:absolute;right:18px;top:20px;width:64px;height:56px}
+ol.stages{list-style:none;margin:22px 0 0;padding:0 96px 0 24px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
+.stages li{border-top:3px solid var(--sig);padding-top:14px}
+.n{font-size:14px;color:var(--soft);font-weight:600}
+dl{margin:0}dt{font-size:13px;font-weight:800;color:var(--soft);margin-top:12px}dd{margin:2px 0 0;font-size:15px;line-height:1.45}
+.arr{color:var(--sig);font-weight:800}
+.ev{font-size:13px;color:var(--soft)}
+.adv{background:var(--road);color:#fff}
+.adv .lede{color:#c5cad0}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:8px}
+.grid3 div{border-left:3px solid var(--sig);padding:4px 0 4px 16px}
+.grid3 p{color:#d9dde1;font-size:15px;margin:0}
+.note{font-size:13px;color:var(--soft);margin-top:22px}
+.adv .note{color:#a9afb6}
+@media(prefers-reduced-motion:no-preference){.truck{animation:roll 2.4s ease-out both}@keyframes roll{from{transform:translateX(-60vw);opacity:0}to{transform:none;opacity:1}}}
+@media(max-width:900px){.top{grid-template-columns:minmax(0,1fr)}.grid3{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){
+ .route{display:grid;grid-template-columns:40px minmax(0,1fr);gap:0 18px}
+ .road{grid-row:1;grid-column:1;height:auto;width:12px;margin:0 auto;border-radius:6px}
+ .road::after,.pins,.truck{display:none}
+ ol.stages{grid-row:1;grid-column:1/3;grid-template-columns:minmax(0,1fr);padding:0;margin:0;gap:26px}
+ .stages li{border-top:0;padding:0 0 0 58px;position:relative}
+ .stages li::before{content:attr(data-n);position:absolute;left:0;top:0;width:40px;height:40px;border-radius:50%;background:var(--sig);color:#1d2024;font-weight:800;display:grid;place-items:center}
+}
+</style></head><body>
+<header class="band"><div class="wrap">
+ <div class="top">
+  <div>
+   <h1>A reroute that reaches the driver in seconds, from one screen</h1>
+   <p class="lede">Future-state journey for the dispatcher who handles live exceptions on the RouteLogic board. Strategy: reclaim operational simplicity so the tool is the fastest way to do everyday work.</p>
+  </div>
+  <div class="cmp" aria-label="Today versus future state">
+   <div class="now"><span>Today: reroute reaches driver</span><b>10–15 min</b></div>
+   <div class="now"><span>Today: tools per exception</span><b>App + calls + WhatsApp</b></div>
+   <div class="fut"><span>Future: reroute reaches driver</span><b>Seconds</b></div>
+   <div class="fut"><span>Future: tools per exception</span><b>RouteLogic only</b></div>
+  </div>
+ </div>
+
+ <div class="route">
+  <div class="road" aria-hidden="true">
+   <div class="pins"><div class="pin"><span>1</span></div><div class="pin"><span>2</span></div><div class="pin"><span>3</span></div><div class="pin"><span>4</span></div></div>
+   <svg class="truck" viewBox="0 0 64 56" aria-hidden="true"><rect x="2" y="8" width="38" height="30" rx="3" fill="#fff"/><path d="M40 16h12l10 12v10H40z" fill="#ff6a13"/><path d="M45 20h6l6 8H45z" fill="#2a2e33"/><circle cx="14" cy="42" r="7" fill="#1d2024" stroke="#fff" stroke-width="3"/><circle cx="50" cy="42" r="7" fill="#1d2024" stroke="#fff" stroke-width="3"/></svg>
+  </div>
+  <ol class="stages" id="stages"></ol>
+ </div>
+</div></header>
+
+<section class="band adv"><div class="wrap">
+ <h2>Three advantages over the manual workaround</h2>
+ <div class="grid3" id="adv"></div>
+ <p class="note">Future state is a hypothesis to test, not a validated result. Evidence IDs refer to the Module 2 RouteLogic dataset.</p>
+</div></section>
+
+<script>{
+const S=[
+ {name:"Spot the exception",
+  act:"Sees the exception flagged on a live board <span class=arr>→</span> catches it in seconds, not an hour late.",
+  state:"Trusts the board <span class=arr>→</span> no need to phone drivers just to check status.",
+  pain:"Driver statuses lag 20–60 minutes, so the board can't be trusted.",ev:"UXR-09, BUG-2072"},
+ {name:"Reroute on one screen",
+  act:"Moves the stop to a new driver on one screen <span class=arr>→</span> no menu hunting mid-crisis.",
+  state:"Feels fast and in control <span class=arr>→</span> stays focused on the exception, not the tool.",
+  pain:"Core actions buried 2–3 levels deep under features nobody uses.",ev:"BUG-2079, UXR-04, UXR-11"},
+ {name:"Push to the driver",
+  act:"Confirms once and the driver gets a push instantly <span class=arr>→</span> driver turns before going wrong.",
+  state:"Relief, no backup call needed <span class=arr>→</span> one change, made once.",
+  pain:"Reassignments take 8–15 minutes to arrive, with no push notification.",ev:"UXR-02, BUG-2044"},
+ {name:"Close the loop",
+  act:"Sees the driver's in-app acceptance on the board <span class=arr>→</span> exception closed without WhatsApp.",
+  state:"Confident the record is complete <span class=arr>→</span> moves on to the next exception.",
+  pain:"WhatsApp has become \"the real system,\" leaving gaps in reporting.",ev:"UXR-02, UXR-10"}
+];
+document.getElementById('stages').innerHTML=S.map((s,i)=>`<li data-n="${i+1}"><div class="n">Stage ${i+1}</div><h3>${s.name}</h3><dl><dt>User action</dt><dd>${s.act}</dd><dt>Internal state</dt><dd>${s.state}</dd><dt>Pain point addressed</dt><dd>${s.pain} <span class="ev">(${s.ev})</span></dd></dl></li>`).join('');
+const A=[
+ ["One action instead of three","The change is made once in RouteLogic, not repeated by call and WhatsApp."],
+ ["Proof the driver got it","An in-app acceptance replaces \"did you see my message?\" follow-ups."],
+ ["Reporting stays true","Every exception lands in the data buyers paid for, which protects renewal (UXR-10)."]
+];
+document.getElementById('adv').innerHTML=A.map(a=>`<div><h3>${a[0]}</h3><p>${a[1]}</p></div>`).join('');
+}</script>
+</body></html>
